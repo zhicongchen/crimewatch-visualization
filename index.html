@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Twenty-nine years of scam segments from Singapore's Crimewatch, coded segment by segment.">
 <title>Crimewatch Scam Archive</title>
 <script>try{var t=localStorage.getItem("cw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +59,6 @@
 body{
   background:transparent; color:var(--ink);
   font-family:var(--font-b); font-size:14px; line-height:1.55;
-  -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1180px; margin:0 auto; padding:34px 22px 80px; display:flex; flex-direction:column; gap:30px}
 p{margin:0}
@@ -238,7 +243,7 @@ td.ttitle{white-space:normal; min-width:210px; color:var(--ink)}
 #tip b{display:block; font-weight:600; margin-bottom:2px}
 #tip .m{font-family:var(--font-m); font-size:10.5px; opacity:.72}
 @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
-.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- monochrome / mono overrides ---------- */
 body{font-size:13.5px; background:var(--plane); margin:0}
@@ -336,13 +341,34 @@ th{font-size:11.5px}
 .theme-switch svg{width:17px; height:17px; display:block}
 .theme-switch button:hover{color:var(--ink)}
 .theme-switch button[aria-pressed="true"]{background:var(--ink); color:var(--plane)}
+
+/* ---------- utility classes (replace inline styles) ---------- */
+.minw0{min-width:0}
+.legend-after{margin:14px 0 0}
+.legend-tight{margin-bottom:4px}
+.legend-sm{margin-top:12px}
+.tiles-after{margin-top:18px}
+.subhead{font-family:var(--font-d); font-weight:500; font-size:15px; margin:16px 0 10px}
+.fig-head-row{flex-direction:row; justify-content:space-between; align-items:flex-start; gap:14px}
+.list-head{margin-bottom:9px}
+.mono{font-family:var(--font-m)}
+.lg-title{color:var(--muted); font-family:var(--font-m); font-size:12px; letter-spacing:.1em; text-transform:uppercase}
+.lg i.sw-na{background:var(--muted); opacity:.55}
+.lg i.sw-pole-a{background:var(--pole-a)}
+.lg i.sw-pole-b{background:var(--pole-b)}
+.hcol-n{opacity:.75}
+.dv .trk.l .bar{background:var(--pole-a)}
+.dv .trk.r .bar{background:var(--pole-b)}
+.txt-muted{color:var(--muted)}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
   <header class="masthead">
     <div class="masthead-row">
-      <div style="min-width:0">
+      <div class="minw0">
         <h1>Crimewatch Scam Archive</h1>
       </div>
       <div class="theme-switch" role="group" aria-label="Colour theme">
@@ -353,7 +379,7 @@ th{font-size:11.5px}
     <p class="standfirst">Twenty-nine years of scam segments from Singapore&rsquo;s <em>Crimewatch</em>, coded segment by segment. The programme&rsquo;s scams moved from the five-foot way to the group chat &mdash; but who it holds responsible barely moved at all.</p>
   </header>
 
-  <section class="filters" aria-label="Filters">
+  <div class="filters" role="region" aria-label="Filters">
     <div class="fgroup">
       <p class="eyebrow">Period</p>
       <div class="chips" id="fEra"></div>
@@ -369,9 +395,9 @@ th{font-size:11.5px}
     <div class="fspacer"></div>
     <p class="fcount"><b id="fN">104</b> of 104 segments</p>
     <button class="btn" id="fReset" type="button">Reset</button>
-  </section>
+  </div>
 
-  <section class="tiles" id="tiles" aria-label="Headline figures"></section>
+  <div class="tiles" id="tiles" role="region" aria-label="Headline figures"></div>
 
   <section class="fig-card">
     <div class="fig-head">
@@ -381,6 +407,17 @@ th{font-size:11.5px}
     <div class="legend" id="stripLegend"></div>
     <div class="scroller strip"><div id="strip"></div></div>
     <p class="fig-foot" id="stripFoot"></p>
+  </section>
+
+  <section class="fig-card" id="constitutive">
+    <div class="fig-head">
+      <h2>Scams stopped being able to exist without platforms</h2>
+      <p class="fig-note">The coder asked of every segment: <em>could this scam run without digital platforms?</em> Before 2010 most could; from 2020 none could. Red flags that describe a single message miss what changed, which is the arrangement of platforms the scam runs across.</p>
+    </div>
+    <div class="stk" id="constStk"></div>
+    <div class="legend legend-after" id="constLegend"></div>
+    <div class="tiles tiles-after" id="constTiles" role="group" aria-label="Platform dependence, whole corpus"></div>
+    <p class="fig-foot" id="constFoot"></p>
   </section>
 
   <div class="grid2 one">
@@ -399,7 +436,7 @@ th{font-size:11.5px}
         <p class="fig-note">Dominant framing, as a share of segments coded on this variable in each period.</p>
       </div>
       <div class="dv" id="blame"></div>
-      <div class="legend" id="blameLegend" style="margin:14px 0 0"></div>
+      <div class="legend legend-after" id="blameLegend"></div>
       <p class="fig-foot" id="blameFoot"></p>
     </section>
   </div>
@@ -411,10 +448,10 @@ th{font-size:11.5px}
         <p class="fig-note">Criminal-justice outcome by period, and the financial outcome for the victim across the whole corpus.</p>
       </div>
       <div class="stk" id="justice"></div>
-      <div class="legend" id="justiceLegend" style="margin:14px 0 4px"></div>
-      <h3 style="font-family:var(--font-d);font-weight:500;font-size:15px;margin:16px 0 10px">Did the victim get the money back?</h3>
+      <div class="legend legend-after legend-tight" id="justiceLegend"></div>
+      <h3 class="subhead">Did the victim get the money back?</h3>
       <div class="stk" id="money"></div>
-      <div class="legend" id="moneyLegend" style="margin:12px 0 0"></div>
+      <div class="legend legend-after legend-sm" id="moneyLegend"></div>
       <p class="fig-foot" id="justiceFoot"></p>
     </section>
 
@@ -424,7 +461,7 @@ th{font-size:11.5px}
         <p class="fig-note">Whether the programme names the platform, describes it generically, or lets it disappear into the background.</p>
       </div>
       <div class="stk" id="pvis"></div>
-      <div class="legend" id="pvisLegend" style="margin:14px 0 0"></div>
+      <div class="legend legend-after" id="pvisLegend"></div>
       <p class="fig-foot" id="pvisFoot"></p>
     </section>
   </div>
@@ -454,7 +491,7 @@ th{font-size:11.5px}
 
   <section class="reader" id="reader" aria-live="polite">
     <div class="rhead">
-      <div style="min-width:0">
+      <div class="minw0">
         <p class="rid" id="rid">–</p>
         <h2 id="rtitle">–</h2>
         <p class="tc" id="rtc"></p>
@@ -471,7 +508,7 @@ th{font-size:11.5px}
   </section>
 
   <section class="fig-card">
-    <div class="fig-head" style="flex-direction:row; justify-content:space-between; align-items:flex-start; gap:14px">
+    <div class="fig-head fig-head-row">
       <div>
         <h2>Every segment, coded</h2>
       </div>
@@ -487,7 +524,7 @@ th{font-size:11.5px}
     </div>
     <div class="notes">
       <div>
-        <p class="eyebrow" style="margin-bottom:9px">Preliminary findings</p>
+        <p class="eyebrow list-head">Preliminary findings</p>
         <ul>
           <li>Of the 26 segments analysed between 1994 and 2011, 12 primarily happened face-to-face. This number is likely to decrease in proportion as analysis continues.</li>
           <li>The first instance where the Internet was highlighted as a major contributing factor was in 2002 &mdash; the African e-mail scam.</li>
@@ -497,7 +534,7 @@ th{font-size:11.5px}
         </ul>
       </div>
       <div>
-        <p class="eyebrow" style="margin-bottom:9px">Open questions</p>
+        <p class="eyebrow list-head">Open questions</p>
         <ul>
           <li>Definition of a digital channel &mdash; is the telephone considered one?</li>
           <li>Temporal eras. <em>The four periods used on this page are derived for this view from broadcast year; the workbook&rsquo;s</em> Temporal Era <em>column is still empty.</em></li>
@@ -506,7 +543,7 @@ th{font-size:11.5px}
         </ul>
       </div>
     </div>
-    <p class="fig-foot">Source: <span style="font-family:var(--font-m)">Crimewatch Coding.xlsx</span> &mdash; <em>Episode Log</em> and <em>Coding</em> sheets. 104 segments logged, 99 coded; the five uncoded 2022 segments appear as dashed marks in Figure 1 and are excluded from every percentage.</p>
+    <p class="fig-foot">Source: <span class="mono">Crimewatch Coding.xlsx</span> &mdash; <em>Episode Log</em> and <em>Coding</em> sheets. 104 segments logged, 99 coded; the five uncoded 2022 segments appear as dashed marks in Figure 1 and are excluded from every percentage.</p>
   </section>
 
 </div>
@@ -715,9 +752,9 @@ function renderStrip(){
   });
 
   el('stripLegend').innerHTML =
-    '<span class="lg" style="color:var(--muted);font-family:var(--font-m);font-size:12px;letter-spacing:.1em;text-transform:uppercase">Could the scam exist without digital platforms?</span>' +
+    '<span class="lg lg-title">Could the scam exist without digital platforms?</span>' +
     DIG.map(d => '<span class="lg"><i style="background:' + d.c + '"></i>' + esc(d.k) + '</span>').join('') +
-    '<span class="lg"><i style="background:var(--muted);opacity:.55"></i>Variable not coded</span>' +
+    '<span class="lg"><i class="sw-na"></i>Variable not coded</span>' +
     '<span class="lg"><i class="hollow"></i>Segment not yet coded</span>';
 
   const late = RAW.filter(r => eraOf(r.year) === '2017-2022' && r.digital);
@@ -739,7 +776,7 @@ function renderHeat(d){
   d.forEach(r => r.channels.forEach(c => { if (cnt[c]) cnt[c][eraOf(r.year)]++; }));
 
   let html = '<div class="hcorner"></div>' + ERAS.map(e =>
-    '<div class="hcol">' + e.k + '<br><span style="opacity:.75">n=' + tot[e.k] + '</span></div>').join('');
+    '<div class="hcol">' + e.k + '<br><span class="hcol-n">n=' + tot[e.k] + '</span></div>').join('');
   CHANNELS.forEach(c => {
     html += '<div class="hlab">' + esc(c) + '</div>';
     ERAS.forEach(e => {
@@ -767,14 +804,14 @@ function renderBlame(d){
     const pp = pct(p, rows.length), vp = pct(v, rows.length);
     html += '<div class="dvrow">' +
       '<div class="dvlab">' + e.k + '<span>n=' + rows.length + (o ? ' &middot; ' + o + ' other' : '') + '</span></div>' +
-      '<div class="trk l">' + (rows.length ? '<span class="val">' + pp + '%</span><span class="bar" style="width:' + pp + '%;background:var(--pole-a)"></span>' : '') + '</div>' +
-      '<div class="trk r">' + (rows.length ? '<span class="bar" style="width:' + vp + '%;background:var(--pole-b)"></span><span class="val">' + vp + '%</span>' : '<span class="val" style="color:var(--muted)">no segments in view</span>') + '</div>' +
+      '<div class="trk l">' + (rows.length ? '<span class="val">' + pp + '%</span><span class="bar" style="width:' + pp + '%"></span>' : '') + '</div>' +
+      '<div class="trk r">' + (rows.length ? '<span class="bar" style="width:' + vp + '%"></span><span class="val">' + vp + '%</span>' : '<span class="val txt-muted">no segments in view</span>') + '</div>' +
       '</div>';
   });
   el('blame').innerHTML = html;
   el('blameLegend').innerHTML =
-    '<span class="lg"><i class="sq" style="background:var(--pole-a)"></i>Perpetrator (individual criminal agency)</span>' +
-    '<span class="lg"><i class="sq" style="background:var(--pole-b)"></i>Victim (insufficient vigilance, greed, loneliness)</span>';
+    '<span class="lg"><i class="sq sw-pole-a"></i>Perpetrator (individual criminal agency)</span>' +
+    '<span class="lg"><i class="sq sw-pole-b"></i>Victim (insufficient vigilance, greed, loneliness)</span>';
   const all = RAW.filter(r => r.resp);
   el('blameFoot').innerHTML = 'Across the whole corpus ' + pct(all.filter(r => r.resp === 'Victim').length, all.length) +
     '% of coded segments put the victim first. Two segments sit outside this axis: one coded &ldquo;unclear&rdquo; and one &mdash; the only one in 29 years &mdash; that holds a platform responsible.';
@@ -834,6 +871,39 @@ function renderPvis(d){
     ' segments name a platform outright, led by ' + esc(top.join(', ')) + '.';
 }
 
+/* ---------------- Figure: digital constitutivity ---------------- */
+function renderConst(d){
+  el('constStk').innerHTML = stack100(
+    ERAS.map(e => ({label: e.k, items: d.filter(r => eraOf(r.year) === e.k && r.digital)})),
+    DIG, r => r.digital);
+  el('constLegend').innerHTML = DIG.map(s =>
+    '<span class="lg"><i class="sq" style="background:' + s.c + '"></i>' + esc(s.k) + '</span>').join('');
+
+  /* headline figures: whole corpus, coded segments only, independent of the filters */
+  const coded = RAW.filter(r => r.coded);
+  const span = (lo, hi) => coded.filter(r => r.year >= lo && r.year <= hi);
+  const pre = span(1994, 2009), mid = span(2010, 2014), late = span(2015, 2022);
+  const since20 = RAW.filter(r => r.year >= 2020 && r.digital);
+  const f2f = s => pct(s.filter(r => r.channels.includes('Face-to-face')).length, s.length);
+  const fns = s => s.length ? (s.reduce((a, r) => a + r.pfunc.length, 0) / s.length).toFixed(1) : '–';
+  const tiles = [
+    {fig: since20.filter(r => r.digital === 'Constitutively digital').length + '/' + since20.length,
+     lab: 'coded segments from 2020 on are constitutively digital'},
+    {fig: pct(pre.filter(r => r.digital === 'Digital incidental').length, pre.filter(r => r.digital).length) + '%',
+     lab: 'of segments before 2010 could have run without platforms'},
+    {fig: f2f(pre) + '% &rarr; ' + f2f(late) + '%',
+     lab: 'feature a face-to-face approach, before 2010 vs. 2015&ndash;22'},
+    {fig: fns(pre) + ' &rarr; ' + fns(late),
+     lab: 'platform functions per segment, before 2010 vs. 2015&ndash;22'}
+  ];
+  el('constTiles').innerHTML = tiles.map(t =>
+    '<div class="tile"><p class="fig">' + t.fig + '</p><p class="lab">' + t.lab + '</p></div>').join('');
+  el('constFoot').innerHTML = 'Bars follow the filters above; the four figures below them are for the whole corpus. ' +
+    'Between the two ends sits a mixed period: in 2010&ndash;14, ' + mid.length + ' segments split ' +
+    ['Digital incidental','Amplified by digital','Constitutively digital'].map(k => mid.filter(r => r.digital === k).length).join(' / ') +
+    ' across incidental, amplified and constitutive. Platform functions counts the roles coded in <em>What the platform does in the scam</em> (first contact, mass targeting, false legitimacy, sustaining the deception, payment).';
+}
+
 /* ---------------- ranked bars ---------------- */
 function renderRank(node, pairs, denom, foot){
   const max = Math.max(1, ...pairs.map(p => p[1]));
@@ -873,7 +943,7 @@ function renderReader(){
   el('rtitle').textContent = r.fullTitle;
   el('rtc').innerHTML = r.start
     ? 'Timecode ' + r.start + ' – ' + r.end + (r.desc ? '  ·  ' + esc(r.desc) : '')
-    : (r.desc ? esc(r.desc) : '<span style="color:var(--muted)">No segment description logged</span>');
+    : (r.desc ? esc(r.desc) : '<span class="txt-muted">No segment description logged</span>');
 
   const code = (k, v, extra) => '<div class="code"><p class="k">' + k + '</p><p class="v' + (v ? '' : ' dim') + '">' +
     (v ? esc(v) : 'Not coded') + (extra || '') + '</p></div>';
@@ -927,7 +997,7 @@ function renderTable(d){
     d.map(r => '<tr>' + cols.map(c => {
       let v = r[c[0]];
       if (Array.isArray(v)) v = v.join(', ');
-      return '<td class="' + c[2] + '">' + (v == null || v === '' ? '<span style="color:var(--muted)">—</span>' : esc(v)) + '</td>';
+      return '<td class="' + c[2] + '">' + (v == null || v === '' ? '<span class="txt-muted">—</span>' : esc(v)) + '</td>';
     }).join('') + '</tr>').join('') + '</tbody>';
 }
 
@@ -936,6 +1006,7 @@ function render(){
   const d = filtered();
   renderTiles(d);
   renderStrip();
+  renderConst(d);
   renderHeat(d);
   renderBlame(d);
   renderClosure(d);
@@ -973,3 +1044,5 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(ren
   sync();
 })();
 </script>
+</body>
+</html>
