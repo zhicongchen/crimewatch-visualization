@@ -1,4 +1,5 @@
 <title>Crimewatch Scam Archive</title>
+<script>try{var t=localStorage.getItem("cw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fira+Mono:wght@400;500;700&display=swap">
@@ -45,7 +46,7 @@
   --pole-a:#c8c8c8; --pole-b:#6e6e6e; --pole-mid:#262626;
   --h0:#161616; --h1:#2e2e2e; --h2:#4a4a4a; --h3:#6e6e6e; --h4:#9a9a9a; --h5:#c8c8c8;
   --h-ink-lo:#ffffff; --h-ink-hi:#000000;
-  --shadow:none; --edge:#cfcfcf;
+  --shadow:none; --edge:#333333;
 }
 
 *{box-sizing:border-box}
@@ -118,6 +119,7 @@ a{color:var(--accent)}
 .fig-foot{font-size:11.5px; color:var(--muted); margin-top:12px; max-width:80ch; line-height:1.5}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
 @media (max-width:880px){ .grid2{grid-template-columns:1fr} }
+.grid2.one{grid-template-columns:1fr}
 
 /* ---------- legend ---------- */
 .legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin-bottom:12px}
@@ -243,17 +245,20 @@ body{font-size:13.5px; background:var(--plane); margin:0}
 .masthead{border-bottom:1px solid var(--edge)}
 .masthead h1{font-weight:700; letter-spacing:-.03em; line-height:.95}
 .fig-head h2,.fig-head h3,.rhead h2{font-weight:600; letter-spacing:-.01em}
-.fig-card,.reader,.filters,.tiles,.tblwrap{border-radius:0; border-color:var(--edge)}
+.fig-card,.reader,.filters,.tiles,.tblwrap{border-radius:14px; border-color:var(--edge)}
 .filters{background:var(--plane)}
 .tiles{background:var(--edge)}
 .tile .fig{font-weight:700; letter-spacing:-.04em}
-.chip{border-radius:0; font-size:11.5px; background:var(--plane); border-color:var(--axis)}
+.chip{border-radius:999px; font-size:11.5px; background:var(--plane); border-color:var(--axis)}
 .chip:hover{border-color:var(--axis)}
-.btn{border-radius:0; border-color:var(--edge); color:var(--ink)}
+.btn{border-radius:8px; border-color:var(--edge); color:var(--ink)}
 .btn:hover{background:var(--ink); color:var(--plane)}
-.heat .hcell,.sbar,.scale .steps i,.rtrk,.rbar,.dv .bar{border-radius:0}
+.heat .hcell{border-radius:5px}
+.sbar{border-radius:6px}
+.rtrk,.rbar{border-radius:999px}
+.scale .steps i{border-radius:3px}
 .rbar{background:var(--s1)}
-#tip{border-radius:0}
+#tip{border-radius:8px}
 th{border-bottom:1px solid var(--edge)}
 a{text-decoration-thickness:1px; text-underline-offset:2px}
 
@@ -293,6 +298,44 @@ th{font-size:11.5px}
 .notes li{font-size:14px}
 #tip{font-size:13px}
 #tip .m{font-size:12px}
+
+/* ---------- larger chart text ---------- */
+.lg{font-size:14px}
+.lg i{width:12px; height:12px}
+.strip text{font-size:13px}
+.strip text.rowlab{font-size:14.5px}
+.strip text.rown{font-size:13px}
+.strip text.eralab{font-size:13.5px}
+.heat .hcell{font-size:14px; padding:10px 6px}
+.heat .hlab{font-size:14.5px}
+.heat .hcol{font-size:13px}
+.scale{font-size:13px}
+.dv .dvrow,.dv .hdr{grid-template-columns:128px 1fr 1fr}
+.dv .dvlab{font-size:14px}
+.dv .dvlab span{font-size:12.5px}
+.dv .val{font-size:13.5px}
+.dv .hdr{font-size:13.5px}
+.dv .trk{height:24px}
+.dv .bar{height:20px}
+.rank{gap:11px}
+.rtop{font-size:14.5px}
+.rtop .rn{font-size:13.5px}
+.rtrk{height:12px}
+.srow{grid-template-columns:128px 1fr}
+.slab{font-size:14px}
+.sbar{height:28px}
+.sseg{font-size:13px}
+
+/* ---------- theme switch ---------- */
+.theme-switch{display:inline-flex; gap:2px; padding:3px; border:1px solid var(--edge); border-radius:999px; background:var(--plane); flex:none}
+.theme-switch button{
+  display:grid; place-items:center; width:32px; height:32px; padding:0;
+  color:var(--muted); background:transparent; border:none; border-radius:999px; cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+}
+.theme-switch svg{width:17px; height:17px; display:block}
+.theme-switch button:hover{color:var(--ink)}
+.theme-switch button[aria-pressed="true"]{background:var(--ink); color:var(--plane)}
 </style>
 
 <div class="wrap">
@@ -301,6 +344,10 @@ th{font-size:11.5px}
     <div class="masthead-row">
       <div style="min-width:0">
         <h1>Crimewatch Scam Archive</h1>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
       </div>
     </div>
     <p class="standfirst">Twenty-nine years of scam segments from Singapore&rsquo;s <em>Crimewatch</em>, coded segment by segment. The programme&rsquo;s scams moved from the five-foot way to the group chat &mdash; but who it holds responsible barely moved at all.</p>
@@ -336,7 +383,7 @@ th{font-size:11.5px}
     <p class="fig-foot" id="stripFoot"></p>
   </section>
 
-  <div class="grid2">
+  <div class="grid2 one">
     <section class="fig-card">
       <div class="fig-head">
         <h3>How the scammer reached the victim</h3>
@@ -592,7 +639,7 @@ function renderTiles(d){
 function renderStrip(){
   const host = el('strip');
   const W = Math.max(host.parentElement.clientWidth, 720);
-  const L = 196, R = 18, TOP = 30, AX = 30;
+  const L = 220, R = 18, TOP = 34, AX = 34;
   const Y0 = 1994, Y1 = 2022;
   const x = y => L + (y - Y0) / (Y1 - Y0) * (W - L - R);
   const keep = new Set(filtered().map(r => r.id));
@@ -909,4 +956,20 @@ el('tblToggle').addEventListener('click', () => {
   el('tblToggle').setAttribute('aria-expanded', String(open));
 });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderStrip, 160); });
+</script>
+<script>
+(function(){
+  const root = document.documentElement;
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const btns = document.querySelectorAll('[data-set-theme]');
+  const current = () => root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
+  const sync = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === current())));
+  btns.forEach(b => b.addEventListener('click', () => {
+    root.setAttribute('data-theme', b.dataset.setTheme);
+    try { localStorage.setItem('cw-theme', b.dataset.setTheme); } catch (e) {}
+    sync();
+  }));
+  mq.addEventListener('change', sync);
+  sync();
+})();
 </script>
